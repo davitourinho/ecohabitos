@@ -4,6 +4,7 @@ import { HabitosService } from './habitos.service';
 import { CATEGORIAS } from './habito.model';
 import { HabitoItem } from './habito-item';
 
+// tela principal: formulário pra adicionar e a lista de hábitos
 @Component({
   selector: 'app-home',
   imports: [FormsModule, HabitoItem],
@@ -11,8 +12,10 @@ import { HabitoItem } from './habito-item';
     <section class="card">
       <h2>Registrar um hábito sustentável</h2>
       <div class="form">
+        <!-- [(ngModel)] liga o campo à variável da classe, nos dois sentidos -->
         <input [(ngModel)]="nome" placeholder="Ex.: Fui de bicicleta para a faculdade" />
         <select [(ngModel)]="categoria">
+          <!-- o @for cria uma opção do select para cada categoria -->
           @for (c of categorias; track c.nome) {
             <option [value]="c.nome">{{ c.nome }} ({{ c.unidade }})</option>
           }
@@ -31,7 +34,9 @@ import { HabitoItem } from './habito-item';
         <span class="selo">{{ servico.concluidos() }} de {{ servico.habitos().length }} concluídos</span>
       </h2>
       <ul class="lista">
+        <!-- o @for cria um app-habito-item para cada hábito da lista -->
         @for (h of servico.habitos(); track h.id) {
+          <!-- [habito] manda o dado pro filho (input) e (alternar)/(remover) recebem o aviso dele (output) -->
           <app-habito-item
             [habito]="h"
             (alternar)="servico.alternar($event)"
@@ -45,14 +50,18 @@ import { HabitoItem } from './habito-item';
   `,
 })
 export class Home {
+  // inject pega o service que guarda a lista
   servico = inject(HabitosService);
   categorias = CATEGORIAS;
 
+  // variáveis ligadas aos campos do formulário
   nome = '';
   categoria = CATEGORIAS[0].nome;
   quantidade = 1;
   erro = '';
 
+  // valida o formulário (nome e quantidade) e, se estiver certo,
+  // pede pro service adicionar e limpa os campos
   adicionar(): void {
     if (!this.nome.trim()) {
       this.erro = 'Escreva o nome do hábito.';

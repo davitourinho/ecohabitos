@@ -1,6 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Habito, categoriaDe, impactoDe } from './habito.model';
 
+// componente próprio da dupla: mostra um hábito da lista
 @Component({
   selector: 'app-habito-item',
   template: `
@@ -22,10 +23,16 @@ import { Habito, categoriaDe, impactoDe } from './habito.model';
   `,
 })
 export class HabitoItem {
+  // o componente pai (home) manda o hábito pra cá pelo input
+  // e aqui só mostramos os dados, sem mexer na lista
   habito = input.required<Habito>();
+
+  // quando clica em concluir ou remover, o filho não mexe na lista,
+  // só avisa o pai pelo output mandando o id do hábito
   alternar = output<number>();
   remover = output<number>();
 
+  // valores calculados a partir do hábito recebido
   unidade = computed(() => categoriaDe(this.habito().categoria).unidade);
   impacto = computed(() => impactoDe(this.habito()));
   dataTexto = computed(() => new Date(this.habito().data).toLocaleDateString('pt-BR'));
